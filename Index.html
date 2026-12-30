@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قنبلة 💣 | QONBOLA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d17;--card:#121d2e;--card2:#1a2940;--line:#31445f;--gold:#ffd166;--red:#ff5268;--cyan:#57d9e8;--txt:#f5f7fb;--muted:#9fb0c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#243a58,#0a1220 52%,#070b12);color:var(--txt);font-family:Cairo,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.logo{font-weight:900;font-size:29px}.logo span{color:var(--gold)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:30px}
+.hero{text-align:center;padding:26px 0 20px}.hero h1{font-size:clamp(38px,7vw,64px);margin:0;font-weight:900}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);margin:4px}
+.card{background:linear-gradient(145deg,#192840,#101a2a);border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 16px 45px #0005;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode{background:#0d1828;color:white;border:1px solid var(--line);border-radius:17px;padding:18px;text-align:right}.mode.active{border-color:var(--gold);box-shadow:0 0 0 2px #ffd16620}.mode b{font-size:21px}.mode small{display:block;color:var(--muted);margin-top:5px}
+label{display:block;font-weight:700;color:#d5e0ef;margin:10px 0 5px}input,select{width:100%;background:#091321;border:1px solid #3a506e;color:white;padding:12px;border-radius:11px;font:inherit;outline:none}
+button{font:inherit;cursor:pointer;border:0}.primary{background:linear-gradient(135deg,#ffe08b,#ffb83f);color:#211809;font-weight:900;padding:12px 20px;border-radius:12px}.secondary{background:#263953;color:white;border:1px solid #48617f;padding:10px 16px;border-radius:11px}.danger{background:#552333;color:#ffe4e8;padding:10px 16px;border-radius:11px}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.hidden{display:none!important}.players{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{background:#24364f;border:1px solid #3b5372;padding:7px 12px;border-radius:30px;font-size:13px}.chip.me{border-color:var(--gold);color:var(--gold)}.roomcode{font-size:32px;letter-spacing:6px;color:var(--gold);font-weight:900;text-align:center}
+.arena{height:520px;position:relative;overflow:hidden;border:1px solid #344b69;border-radius:24px;background:radial-gradient(circle,#263d59 0,#172940 48%,#0c1727 78%);margin-top:14px}
+.floor{position:absolute;width:min(75vw,490px);height:min(75vw,490px);border:2px dashed #66809f66;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%);box-shadow:inset 0 0 40px #0003}
+.seat{position:absolute;transform:translate(-50%,-50%);width:100px;text-align:center;z-index:2}.face{width:57px;height:57px;margin:auto;border-radius:20px;background:linear-gradient(145deg,#496586,#1b3049);border:2px solid #8299b6;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 18px #0006}.seat.current .face{border-color:var(--gold);box-shadow:0 0 0 5px #ffd16625,0 0 26px #ffd16688}.seat button{position:absolute;inset:0;background:transparent;z-index:3;border:0}.seatname{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 4px #000}.hand{font-size:11px;color:var(--gold)}
+.ball{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);font-size:54px;filter:drop-shadow(0 7px 8px #0009);pointer-events:none}
+.center{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:170px}.center strong{font-size:17px;color:var(--gold)}.center small{display:block;color:#c3d2e4}
+.timer{font-size:45px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.counter-track{display:flex;gap:4px;justify-content:flex-end;direction:ltr;margin-top:5px}.counter-track span{width:13px;height:7px;border-radius:8px;background:#3a506e}.counter-track span.on{background:var(--gold);box-shadow:0 0 8px #ffd16666}.counter-track span.last{background:var(--red)}.status{text-align:center;min-height:28px;margin:10px;color:#e5eef9;font-weight:700}.controls{text-align:center;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0}.choice{font-size:23px;padding:12px 17px;background:#263953;color:white;border:1px solid #526a89;border-radius:14px}.notice{position:absolute;z-index:10;inset:0;background:#06101ddd;display:grid;place-items:center;text-align:center;padding:25px}.noticebox{background:#1b2b42;border:1px solid #607895;border-radius:20px;padding:25px;max-width:360px}.noticebox .big{font-size:55px}.footer{text-align:center;color:#778ba5;font-size:12px;margin:22px 0 8px}.error{color:#ff9ba9}.good{color:#8be3b0}
+
+/* Prime-only first-person 3D-style circle */
+.arena.prime3d{perspective:950px;perspective-origin:50% 56%;background:linear-gradient(180deg,#182b40 0%,#233b50 46%,#101d2b 100%);isolation:isolate}
+.arena.prime3d:before{content:"";position:absolute;inset:0 0 34%;background:linear-gradient(180deg,#172a3d,#30485a);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.9}
+.arena.prime3d .floor{width:min(82%,570px);height:min(82%,570px);top:59%;border:5px solid #8b7654aa;background:radial-gradient(ellipse,#755d42 0%,#594735 56%,#352b27 74%,#172536 75%);border-style:solid;transform:translate(-50%,-50%) rotateX(69deg);box-shadow:0 28px 50px #0009,inset 0 0 28px #d8b77b33}
+.arena.prime3d .center{top:47%;z-index:1;background:#0b1725a8;border:1px solid #a7b8c766;border-radius:16px;padding:9px 5px;backdrop-filter:blur(3px)}
+.arena.prime3d .seat{width:108px;transform:translate(-50%,-50%) scale(var(--depth,1));transform-origin:center center;filter:drop-shadow(0 9px 7px #0008)}
+.arena.prime3d .face{width:65px;height:65px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#d7b18c,#8a624d 48%,#344b61 52%,#17283b);border:3px solid #b8c7d2;font-size:29px}
+.arena.prime3d .seat.current .face{border-color:var(--gold);box-shadow:0 0 0 5px #ffd16633,0 0 28px #ffd166aa}
+.arena.prime3d .seatname{background:#101d2dcc;border:1px solid #71849a66;border-radius:9px;padding:2px 7px;margin-top:3px}
+.arena.prime3d .seat:after{content:"";display:block;width:54px;height:28px;margin:-1px auto 0;border-radius:22px 22px 7px 7px;background:linear-gradient(90deg,#263d55,#6c879c,#263d55);border:1px solid #9db0c077}
+.arena.prime3d .ball{font-size:43px;transition:left .55s ease,top .55s ease;filter:drop-shadow(0 10px 8px #000b);z-index:7}
+.prime-hands{display:none;position:absolute;z-index:8;left:50%;bottom:-7px;transform:translateX(-50%);width:220px;height:100px;pointer-events:none}
+.arena.prime3d .prime-hands{display:block}
+.prime-hands:before,.prime-hands:after{content:"";position:absolute;bottom:0;width:76px;height:72px;border-radius:45px 45px 12px 12px;background:linear-gradient(145deg,#d9ad87,#9b6b4f 70%);border:3px solid #704d3d;box-shadow:0 0 18px #0008}
+.prime-hands:before{left:12px;transform:rotate(22deg)}.prime-hands:after{right:12px;transform:rotate(-22deg)}
+.arena.prime3d .seat button{border-radius:18px}
+@media(max-width:700px){.arena.prime3d .seat{width:78px}.arena.prime3d .face{width:49px;height:49px;font-size:22px}.arena.prime3d .seat:after{width:42px;height:22px}.arena.prime3d .floor{width:88%;height:78%}.prime-hands{transform:translateX(-50%) scale(.82);transform-origin:bottom center}}
+@media(max-width:700px){.wrap{padding:12px}.grid,.modes{grid-template-columns:1fr}.arena{height:470px}.seat{width:76px}.face{width:48px;height:48px;font-size:21px}.seatname{font-size:10px}.floor{width:300px;height:300px}.timer{font-size:36px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="logo">قنبلة <span>💣</span></div><div class="tag">ONLINE PARTY GAME</div></header>
+<section id="home">
+<div class="hero"><h1>مين هيتورّط؟ <span>💣</span></h1><p>اعمل روم، ابعت الكود، واجمع الشلة.</p></div>
+<div class="card">
+<h2>طريقة اللعب</h2>
+<div class="modes">
+<button class="mode active" id="onlineChoice" onclick="choosePlayType('online')">🌐 <b>أونلاين</b><small>العب مع أصحابك عن طريق كود روم</small></button>
+<button class="mode" id="offlineChoice" onclick="choosePlayType('offline')">🤖 <b>أوفلاين</b><small>العب فورًا ضد لاعبين كمبيوتر</small></button>
+</div>
+<h2>اختار وضع اللعب</h2><div class="modes">
+<button class="mode active" id="normalMode" onclick="chooseMode('normal')">💣 <b>القنبلة العادية</b><small>4–10 لاعبين • نظام الأيادي والإقصاء</small></button>
+<button class="mode" id="primeMode" onclick="chooseMode('prime')">💣⚡ <b>قنبلة البرايم</b><small>4–15 لاعب • منظور شخص أول ثلاثي الأبعاد ودايرة وكورة</small></button>
+<p class="muted" style="grid-column:1/-1">في القنبلة العادية: اللاعب الذي يصل إليه العدّاد عند 10 يختار لاعبًا آخر، واللاعب الذي تم اختياره فقط تتغير أياديه. أول اختيار: إيدين، ثاني اختيار: إيد واحدة، ثالث اختيار: يخرج.</p>
+</div>
+<div id="onlineOptions">
+<div class="grid"><div><label>اسمك في اللعبة</label><input id="playerName" maxlength="18" placeholder="اكتب اسمك"></div><div><label>عدد اللاعبين المطلوب (لإنشاء الروم)</label><select id="maxPlayers"></select></div></div>
+<div class="row"><button class="primary" onclick="createRoom()">＋ إنشاء روم</button></div>
+<hr style="border:0;border-top:1px solid #30435e;margin:20px 0">
+<div class="grid"><div><label>كود الروم</label><input id="joinCode" maxlength="6" placeholder="مثال: A7K2QX" style="text-transform:uppercase"></div><div><label>اسمك في اللعبة</label><input id="joinName" maxlength="18" placeholder="اكتب اسمك"></div></div>
+<div class="row"><button class="secondary" onclick="joinRoom()">دخول روم بالكود</button></div>
+<p class="muted">الأونلاين متاح في القنبلة العادية والبرايم. اللعب أونلاين يحتاج إعداد Firebase مرة واحدة لصاحب الموقع. اتبع ملف «طريقة التشغيل» المرفق.</p>
+</div>
+<div id="offlineOptions" class="hidden">
+<h2>العب ضد الكمبيوتر</h2>
+<div class="grid"><div><label>اسمك في اللعبة</label><input id="offlineName" maxlength="18" placeholder="اكتب اسمك"></div><div><label>عدد اللاعبين (شامل أنت)</label><select id="offlinePlayers"></select></div></div>
+<p class="muted">هتلعب أنت ومعاك لاعبين كمبيوتر. تقدر تبدأ من غير إنترنت.</p>
+<div class="row"><button class="primary" onclick="startOffline()">🎮 ابدأ اللعب أوفلاين</button></div>
+</div>
+<div id="homeMsg" class="muted"></div>
+</div></section>
+<section id="lobby" class="hidden">
+<div class="card"><div class="grid"><div><h2>غرفة الانتظار</h2><p class="muted">ابعت الكود لأصحابك عشان يدخلوا.</p><div class="roomcode" id="roomCodeView">------</div><div class="row"><button class="secondary" onclick="copyCode()">نسخ الكود</button><button class="danger" onclick="leaveRoom()">مغادرة الروم</button></div></div><div><h3>اللاعبون <span id="playerCount"></span></h3><div id="lobbyPlayers" class="players"></div><p class="muted" id="lobbyHint"></p><button class="primary" id="startBtn" onclick="startGame()" disabled>ابدأ اللعبة</button></div></div></div>
+</section>
+<section id="game" class="hidden">
+<div class="card"><div class="grid"><div><div class="muted" id="modeTitle">قنبلة</div><h2 id="placeTitle">الروم</h2><div class="muted" id="roundLabel"></div></div><div style="text-align:left"><div class="timer" id="timer">50</div><div class="muted" id="timerLabel">العدّاد من 1 إلى 10</div><div class="counter-track" id="counterTrack" aria-label="تقدم عداد القنبلة"></div></div></div>
+<div class="arena" id="arena"><div class="floor"></div><div class="center"><strong id="centerTitle">الدايرة</strong><small id="centerSub"></small></div><div class="ball" id="ball">⚽</div><div class="prime-hands" aria-hidden="true"></div></div>
+<div class="status" id="status">استعدوا!</div><div class="controls" id="controls"></div>
+<div class="row"><button class="danger" onclick="leaveRoom()">خروج من الروم</button></div></div>
+</section>
+<div class="footer">جميع الحقوق محفوظة Mohamed Ahmed و Ali mahmoud</div>
+</main>
+<div id="notice" class="notice hidden"><div class="noticebox"><div class="big" id="noticeEmoji">📢</div><h2 id="noticeTitle"></h2><p id="noticeText"></p><button class="primary" onclick="closeNotice()">تمام</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+/* ضع بيانات مشروع Firebase هنا قبل النشر. */
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT.firebaseapp.com",
+  databaseURL: "https://PASTE_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "PASTE_PROJECT",
+  appId: "PASTE_APP_ID"
+};
+let db=null,uid=null,roomId=null,roomRef=null,roomData=null,roomListener=null,gameListener=null,selectedMode='normal',isHost=false,localInterval=null,lastNotice=0,localRps=null,playType='online',offlineMode=false;
+const $=id=>document.getElementById(id);
+function initFirebase(){
+ try{if(firebaseConfig.apiKey.startsWith('PASTE_'))throw Error('Firebase غير مضبوط. افتح ملف طريقة التشغيل وأضف بيانات مشروعك.');firebase.initializeApp(firebaseConfig);db=firebase.database();firebase.auth().signInAnonymously().then(c=>uid=c.user.uid).catch(e=>msg(e.message));}
+ catch(e){msg(e.message)}
+}
+function msg(t){$('homeMsg').textContent=t}
+function choosePlayType(t){playType=t;$('onlineChoice').classList.toggle('active',t==='online');$('offlineChoice').classList.toggle('active',t==='offline');$('onlineOptions').classList.toggle('hidden',t!=='online');$('offlineOptions').classList.toggle('hidden',t!=='offline')}
+function fillPlayerCounts(select,max){let old=Number(select.value)||4;select.innerHTML='';for(let i=4;i<=max;i++){let o=document.createElement('option');o.value=i;o.textContent=i+' لاعبين';select.append(o)}select.value=String(Math.min(max,Math.max(4,old)))}
+function chooseMode(m){selectedMode=m;$('normalMode').classList.toggle('active',m==='normal');$('primeMode').classList.toggle('active',m==='prime');fillPlayerCounts($('maxPlayers'),m==='normal'?10:15);fillPlayerCounts($('offlinePlayers'),m==='normal'?10:15)}
+chooseMode('normal');choosePlayType('online');initFirebase();
+function ready(){if(!db||!uid){msg('استنى لحظة لحد الاتصال… أو راجع إعداد Firebase.');return false}return true}
+function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function cleanName(s){return (s||'').trim().slice(0,18)||'لاعب'}
+
+function startOffline(){
+ offlineMode=true;let count=+$('offlinePlayers').value||4,name=cleanName($('offlineName').value||$('playerName').value);let max=selectedMode==='normal'?10:15;count=Math.max(4,Math.min(max,count));let players={human:{name,hands:1,hits:0,alive:true,bot:false}};
+ let names=['محمد','كريم','يوسف','عمر','مروان','آدم','زياد','علي','سيف','حمزة','فارس','مالك','ياسين','حسن'];
+ for(let i=1;i<count;i++){let id='bot'+i;players[id]={name:names[i-1]||('كمبيوتر '+i),hands:1,hits:0,alive:true,bot:true}}
+ roomData={code:'OFFLINE',mode:selectedMode,maxPlayers:count,host:'human',status:'playing',players,game:{round:1,turn:0,holder:Object.keys(players)[Math.floor(Math.random()*count)],seconds:50,startedAt:Date.now(),lastTick:Date.now(),events:0,phase:'playing',rps:{},rpsWins:{},rpsRound:0,message:'بدأت اللعبة ضد الكمبيوتر!',winner:null}};
+ $('home').classList.add('hidden');$('lobby').classList.add('hidden');$('game').classList.remove('hidden');$('placeTitle').textContent='لعب أوفلاين';renderGame(roomData.game);if(localInterval)clearInterval(localInterval);localInterval=setInterval(offlineTick,1000);
+}
+function offlineTick(){if(!offlineMode||!roomData||roomData.status!=='playing')return;let g=roomData.game,ids=aliveEntries().map(x=>x[0]);if(!ids.length||g.phase==='finished')return;
+ if(roomData.mode==='normal'&&g.phase==='playing'){g.turn=(g.turn||0)+1;g.holder=ids[(g.turn-1)%ids.length];g.lastTick=Date.now();if(g.turn%10===0){g.phase='choose';g.chooser=g.holder;g.message=roomData.players[g.holder].name+' وصل للرقم 10! هو يختار لاعبًا آخر تتغير أياديه.';if(g.chooser!=='human')setTimeout(()=>{if(offlineMode&&roomData.game.phase==='choose'){let opts=aliveEntries().map(x=>x[0]).filter(x=>x!==g.chooser);offlineNormalPick(opts[Math.floor(Math.random()*opts.length)])}},700)}}
+ else if(roomData.mode==='prime'&&g.phase==='playing'){g.seconds=Math.max(0,50-Math.floor((Date.now()-g.startedAt)/1000));if(g.holder!=='human'&&Date.now()-(g.lastBotPass||0)>1700){let choices=ids.filter(x=>x!==g.holder);if(choices.length){g.holder=choices[Math.floor(Math.random()*choices.length)];g.lastBotPass=Date.now();g.message='الكمبيوتر مرّر الكورة إلى '+roomData.players[g.holder].name}}if(g.seconds<=0){let loser=g.holder;roomData.players[loser].alive=false;offlineNextRound(loser)}}
+ renderGame(g);if(g.phase==='choose'&&g.chooser==='human')$('status').textContent='وصلت للرقم 10! اختار لاعب يفك القنبلة.';
+}
+function offlineNormalPick(target){if(!offlineMode||!target||roomData.game.phase!=='choose'||target===roomData.game.chooser)return;let p=roomData.players[target];if(!p||!p.alive)return;let hits=(p.hits||0)+1;p.hits=hits;p.hands=hits===1?2:hits===2?1:0;p.alive=hits<3;let left=aliveEntries().map(x=>x[0]);if(left.length<=2){if(left.length===2){Object.assign(roomData.game,{phase:'rps',rps:{},rpsWins:{},message:'النهائي! حجرة ورقة مقص.'})}else finishOffline(left[0])}else{Object.assign(roomData.game,{phase:'playing',turn:0,chooser:null,holder:left[0],lastTick:Date.now(),message:roomData.players[target].name+' هو اللاعب المختار؛ أياديه وحدها اتغيرت ('+hits+'/3).'})}renderGame(roomData.game)}
+function offlineNextRound(loser){let left=aliveEntries().map(x=>x[0]);if(left.length<=1){finishOffline(left[0]);return}Object.assign(roomData.game,{round:(roomData.game.round||1)+1,holder:left[Math.floor(Math.random()*left.length)],seconds:50,startedAt:Date.now(),phase:'playing',message:roomData.players[loser].name+' خسر الجولة!'})}
+function finishOffline(winner){roomData.game.phase='finished';roomData.game.winner=winner;roomData.status='finished';showWinner()}
+function offlineRps(choice){let g=roomData.game;if(g.rps.human!==undefined)return;let bots=aliveEntries().map(x=>x[0]).filter(x=>x!=='human');if(!bots.length)return;let bot=bots[0],bc=Math.floor(Math.random()*3),a=choice,b=bc,w=a===b?null:((a-b+3)%3===1?'human':bot);if(w)g.rpsWins[w]=(g.rpsWins[w]||0)+1;g.rps={};if(w&&g.rpsWins[w]>=3)finishOffline(w);else g.message=w?(roomData.players[w].name+' كسب الجولة!'):'تعادل! جولة جديدة.';renderGame(g)}
+
+async function createRoom(){
+ if(!ready())return;let name=cleanName($('playerName').value),max=+$('maxPlayers').value||4,id=code();
+ let data={code:id,mode:selectedMode,maxPlayers:max,host:uid,status:'lobby',createdAt:firebase.database.ServerValue.TIMESTAMP,players:{[uid]:{name,joinedAt:Date.now(),hands:1,hits:0,alive:true}},game:{round:1,turn:0,holder:null,seconds:50,startedAt:0,events:0,phase:'waiting',rps:{}}};
+ try{await db.ref('rooms/'+id).set(data);enterRoom(id,true)}catch(e){msg('تعذر إنشاء الروم: '+e.message)}
+}
+async function joinRoom(){
+ if(!ready())return;let id=$('joinCode').value.trim().toUpperCase(),name=cleanName($('joinName').value);if(!id){msg('اكتب كود الروم الأول.');return}
+ try{let ref=db.ref('rooms/'+id),snap=await ref.once('value'),d=snap.val();if(!d){msg('الكود غير صحيح أو الروم مش موجود.');return}if(d.status!=='lobby'){msg('اللعبة بدأت بالفعل.');return}if(Object.keys(d.players||{}).length>=d.maxPlayers){msg('الروم اكتمل.');return}
+ await ref.child('players/'+uid).set({name,joinedAt:Date.now(),hands:1,hits:0,alive:true});enterRoom(id,false)}catch(e){msg('تعذر الدخول: '+e.message)}
+}
+function enterRoom(id,host){roomId=id;isHost=host;roomRef=db.ref('rooms/'+id);$('home').classList.add('hidden');$('lobby').classList.remove('hidden');roomListener=roomRef.on('value',s=>{roomData=s.val();if(!roomData){leaveRoomUI();return}renderRoom()})}
+function renderRoom(){if(!roomData)return;$('roomCodeView').textContent=roomData.code;$('playerCount').textContent='('+Object.keys(roomData.players||{}).length+'/'+roomData.maxPlayers+')';$('lobbyPlayers').innerHTML='';Object.entries(roomData.players||{}).forEach(([id,p])=>{let d=document.createElement('span');d.className='chip'+(id===uid?' me':'');d.textContent=p.name+(id===roomData.host?' 👑':'');$('lobbyPlayers').append(d)});$('startBtn').disabled=roomData.host!==uid||Object.keys(roomData.players||{}).length<4;$('startBtn').textContent=roomData.host===uid?'ابدأ اللعبة':'في انتظار صاحب الروم…';$('lobbyHint').textContent=roomData.host===uid?'لازم يكون في 4 لاعبين على الأقل.': 'صاحب الروم هيبدأ لما الكل يدخل.';if(roomData.status==='playing')showGame();if(roomData.status==='finished')showWinner()}
+async function copyCode(){try{await navigator.clipboard.writeText(roomData.code);$('lobbyHint').textContent='تم نسخ الكود!'}catch(e){$('lobbyHint').textContent='الكود: '+roomData.code}}
+async function startGame(){
+ if(!roomData||roomData.host!==uid)return;let ids=Object.keys(roomData.players||{});if(ids.length<4)return;
+ let first=ids[Math.floor(Math.random()*ids.length)],now=Date.now();
+ let g={round:1,turn:0,holder:first,seconds:50,startedAt:now,lastTick:now,events:0,lastEventAt:now,phase:'playing',rps:{},message:'بدأت اللعبة!',winner:null};
+ await roomRef.update({status:'playing',game:g});
+}
+function showGame(){$('lobby').classList.add('hidden');$('game').classList.remove('hidden');if(!gameListener)gameListener=roomRef.child('game').on('value',s=>{let g=s.val();if(g){renderGame(g);if(isHost)hostTick(g)}})}
+function aliveEntries(){return Object.entries(roomData.players||{}).filter(([id,p])=>p.alive!==false)}
+function renderGame(g){
+ let ps=roomData.players||{},ids=Object.keys(ps),alive=ids.filter(id=>ps[id].alive!==false),arena=$('arena'),prime=roomData.mode==='prime',me=offlineMode?'human':uid;
+ arena.querySelectorAll('.seat').forEach(x=>x.remove());arena.classList.toggle('prime3d',prime);
+ $('modeTitle').textContent=prime?'قنبلة البرايم 💣⚡':'القنبلة العادية 💣';$('placeTitle').textContent='روم '+roomData.code;$('roundLabel').textContent='الجولة '+(g.round||1);let countNow=g.phase==='choose'?10:((g.turn||0)%10);
+ $('timer').textContent=prime?Math.max(0,g.seconds||0):countNow;
+ $('timerLabel').textContent=prime?'ثانية متبقية':'العدّاد من 1 إلى 10';
+ $('counterTrack').innerHTML=!prime?Array.from({length:10},(_,i)=>'<span class="'+(i<countNow?'on ':'')+(i===9&&countNow===10?'last':'')+'"></span>').join(''):'';
+ $('counterTrack').style.display=!prime?'flex':'none';
+ let cx=arena.clientWidth/2,cy=arena.clientHeight/2,rx=prime?Math.min(arena.clientWidth*.39,255):Math.min(arena.clientWidth*.37,235),ry=prime?Math.min(arena.clientHeight*.37,175):Math.min(arena.clientHeight*.39,195),n=alive.length;
+ // In Prime the camera is the human player's seat: show the rest of the circle from that first-person viewpoint.
+ let visible=prime?alive.filter(id=>id!==me):alive;
+ let holderPos=null;
+ visible.forEach((id,i)=>{let a=2*Math.PI*i/Math.max(1,visible.length)-Math.PI/2,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,p=ps[id],d=document.createElement('div');
+  let depth=prime?Math.max(.72,Math.min(1.18,.78+(y/arena.clientHeight)*.42)):1;
+  d.className='seat'+(id===g.holder?' current':'');d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--depth',depth.toFixed(2));d.style.zIndex=String(Math.round(y)+3);
+  let selectable=prime&&g.phase==='playing'&&g.holder===me;
+  d.innerHTML='<div class="face">'+(id===g.holder?'😎':'🙂')+'</div><div class="seatname">'+esc(p.name)+'</div><div class="hand">'+(!prime?'✋'.repeat(Math.max(0,p.hands||1))+' • '+(p.hits||0)+'/3':'')+'</div>';
+  if(selectable){let b=document.createElement('button');b.title='ارمِ الكورة إلى '+p.name;b.setAttribute('aria-label','ارمِ الكورة إلى '+p.name);b.onclick=()=>offlineMode?(roomData.game.holder=id,roomData.game.message='رميت الكورة إلى '+roomData.players[id].name,renderGame(roomData.game)):passTo(id);d.append(b)}
+  arena.append(d);if(id===g.holder)holderPos={x,y};
+ });
+ let ball=$('ball');ball.style.display=prime?'block':'none';if(prime){if(g.holder===me){ball.style.left='50%';ball.style.top='82%'}else if(holderPos){ball.style.left=holderPos.x+'px';ball.style.top=(holderPos.y-38)+'px'}else{ball.style.left='50%';ball.style.top='50%'}}
+ $('centerTitle').textContent=prime?'دايرة البرايم':'العداد عند';$('centerSub').textContent=ps[g.holder]?.name||'';
+ $('status').textContent=g.message||'اللعب مستمر';renderControls(g);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderControls(g){
+ let c=$('controls');c.innerHTML='';if(roomData.mode==='normal'&&g.phase==='choose'){
+  if(g.chooser===(offlineMode?'human':uid)){$('status').textContent='وصلت للرقم 10! أنت تختار لاعبًا آخر تتغير أياديه، مش إيدك أنت.';aliveEntries().filter(([id])=>id!==g.chooser).forEach(([id,p])=>{let b=document.createElement('button');b.className='secondary';b.textContent='اختار '+p.name;b.onclick=()=>offlineMode?offlineNormalPick(id):normalPick(id);c.append(b)})}
+  else{$('status').textContent=(roomData.players[g.chooser]?.name||'لاعب')+' وصل للرقم 10 وبيختار لاعبًا تتغير أياديه.'}
+ }
+ if(roomData.mode==='normal'&&g.phase==='rps'&&g.rps?.[offlineMode?'human':uid]===undefined){[['🪨','طوبة'],['📄','ورقة'],['✂️','مقص']].forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=v[0]+' '+v[1];b.onclick=()=>offlineMode?offlineRps(i):rpsPick(i);c.append(b)})}
+ if(roomData.mode==='normal'&&g.phase==='rps')$('status').textContent='النهائي! اختار طوبة أو ورقة أو مقص. أول لاعب يكسب 3 جولات يفوز.';
+ if(roomData.mode==='prime'&&g.phase==='taken')$('status').textContent='مشرف الدور محمد سعيد أخذ الكورة. الجولة متوقفة.';
+ if(roomData.mode==='prime'&&g.phase==='playing'&&g.holder===(offlineMode?'human':uid))$('status').textContent='الكورة معاك! اختار اللاعب اللي هترمي له.';
+}
+async function hostTick(g){
+ if(!roomRef||!roomData||roomData.status!=='playing')return;let now=Date.now();
+ if(roomData.mode==='normal'){
+  if(g.phase==='playing'&&now-(g.lastTick||now)>=950){let next=(g.turn||0)+1,ids=aliveEntries().map(x=>x[0]);if(!ids.length)return;let current=ids[(next-1)%ids.length];if(next%10===0){await roomRef.child('game').update({turn:next,holder:current,chooser:current,phase:'choose',message:(roomData.players[current].name+' وصل للرقم 10! هو يختار لاعبًا آخر تتغير أياديه.'),lastTick:now});}else await roomRef.child('game').update({turn:next,holder:current,lastTick:now,message:'العداد بيعد…'});}
+ }else if(roomData.mode==='prime'&&g.phase==='playing'){
+  let sec=Math.max(0,50-Math.floor((now-(g.startedAt||now))/1000));if(sec!==g.seconds)await roomRef.child('game/seconds').set(sec);
+  let events=Math.floor((now-(g.startedAt||now))/180000);
+  if(events>(g.events||0)&&events<=3){let phrase='الصوت يا شباب!';await roomRef.child('game').update({events,message:'📢 كابتن إسلام: '+phrase,lastEventAt:now});if('speechSynthesis'in window)speechSynthesis.speak(new SpeechSynthesisUtterance(phrase));showNotice('📢','كابتن إسلام','الصوت يا شباب!');}
+  if(events>=3&&g.phase==='playing'){await roomRef.child('game').update({phase:'taken',message:'مشرف الدور محمد سعيد بالنظارة أخذ الكورة!'});showNotice('🕶️','مشرف الدور محمد سعيد','الكورة معايا يا شباب!');}
+  if(sec<=0&&g.phase==='playing'){let loser=g.holder;await roomRef.child('players/'+loser+'/alive').set(false);let left=aliveEntries().filter(([id])=>id!==loser);if(left.length<=1){await roomRef.child('game').update({phase:'finished',winner:left[0]?.[0]||null,message:'انتهت اللعبة!'});await roomRef.child('status').set('finished')}else{let next=left[Math.floor(Math.random()*left.length)][0];await roomRef.child('game').update({round:(g.round||1)+1,holder:next,seconds:50,startedAt:Date.now(),events:0,phase:'playing',message:roomData.players[loser].name+' خسر الجولة! جولة جديدة.'})}}
+ }
+}
+async function normalPick(target){
+ let game=roomData.game;
+ // اللاعب الذي وصل للرقم 10 يختار شخصًا آخر؛ لا تتغير أيادي اللاعب المختار نفسه.
+ if(!game||game.phase!=='choose'||game.chooser!==uid||target===game.chooser)return;
+ let p=roomData.players[target];if(!p||!p.alive)return;
+ let hits=(p.hits||0)+1,hands=hits===1?2:(hits===2?1:0),alive=hits<3;
+ await roomRef.child('players/'+target).update({hits,hands,alive});
+ // لا نستبعد اللاعب المختار إلا إذا كانت هذه هي المرة الثالثة وتم إقصاؤه.
+ let remaining=Object.entries(roomData.players).filter(([id,player])=>id===target?alive:player.alive);
+ let message=roomData.players[target].name+(hits===1?' اتغيرت أياديه: بقى معاه إيدين (1 من 3).':hits===2?' اتغيرت أياديه: رجع لإيد واحدة (2 من 3).':' اتغيرت أياديه للمرة الثالثة وخرج من اللعبة!');
+ if(remaining.length<=2){
+  if(remaining.length===2)await roomRef.child('game').update({phase:'rps',chooser:null,rps:{},rpsWins:{},rpsRound:0,message:message+' وصلنا للنهائي!'});
+  else{await roomRef.child('game').update({phase:'finished',chooser:null,winner:remaining[0]?.[0]||null,message});await roomRef.child('status').set('finished')}
+ }else await roomRef.child('game').update({phase:'playing',turn:0,chooser:null,holder:remaining[0][0],lastTick:Date.now(),message});
+}
+async function passTo(target){let g=roomData.game;if(!g||g.holder!==uid||g.phase!=='playing')return;await roomRef.child('game').update({holder:target,message:'الكورة انتقلت إلى '+roomData.players[target].name+'!'});if('speechSynthesis'in window)speechSynthesis.cancel()}
+async function rpsPick(choice){
+ let g=roomData.game;if(g.rps?.[uid]!==undefined)return;let picks={...(g.rps||{}),[uid]:choice};await roomRef.child('game/rps').set(picks);
+ let ids=aliveEntries().map(x=>x[0]);if(ids.every(id=>picks[id]!==undefined)){
+ let a=picks[ids[0]],b=picks[ids[1]],winner=a===b?null:((a-b+3)%3===1?ids[0]:ids[1]),wins={...(g.rpsWins||{})};if(winner)wins[winner]=(wins[winner]||0)+1;
+ if(winner&&wins[winner]>=3){await roomRef.child('game').update({phase:'finished',winner,message:roomData.players[winner].name+' هو الفائز!'});await roomRef.child('status').set('finished')}
+ else await roomRef.child('game').update({rps:{},rpsWins:wins,rpsRound:(g.rpsRound||0)+1,message:winner?('نقطة لـ '+roomData.players[winner].name):'تعادل! اختاروا تاني.'});
+ }
+}
+function showWinner(){let w=roomData.game?.winner;$('lobby').classList.add('hidden');$('game').classList.remove('hidden');$('arena').innerHTML='<div class="center" style="width:90%;top:45%"><div style="font-size:70px">🏆</div><strong style="font-size:30px">'+esc(roomData.players?.[w]?.name||'لا يوجد فائز')+'</strong><small>الفائز في قنبلة!</small></div>';$('status').textContent='مبروك!';$('controls').innerHTML=''}
+function showNotice(e,t,txt){$('noticeEmoji').textContent=e;$('noticeTitle').textContent=t;$('noticeText').textContent=txt;$('notice').classList.remove('hidden')}
+function closeNotice(){$('notice').classList.add('hidden')}
+async function leaveRoom(){if(offlineMode){if(localInterval)clearInterval(localInterval);localInterval=null;offlineMode=false;leaveRoomUI();return}if(roomRef&&uid){try{await roomRef.child('players/'+uid).remove()}catch(e){}}leaveRoomUI()}
+function leaveRoomUI(){if(localInterval)clearInterval(localInterval);localInterval=null;offlineMode=false;if(roomRef&&roomListener)roomRef.off('value',roomListener);if(roomRef&&gameListener)roomRef.child('game').off('value',gameListener);roomRef=null;roomId=null;roomData=null;roomListener=null;gameListener=null;$('home').classList.remove('hidden');$('lobby').classList.add('hidden');$('game').classList.add('hidden');}
+</script></body></html>
